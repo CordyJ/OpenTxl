@@ -19,15 +19,7 @@ then
     exit 99
 fi
 
-# Localization
-CC="gcc"
-
-case `uname -s` in
-    CYGWIN*|MSYS*|MINGW64*)
-        CC="$CC -Wl,--stack,0x20000000";;
-    *)
-	;;
-esac
+BUILD_TXLLIB="${BUILD_TXLLIB:-$TXLLIB}"
 
 # Decode TXL program name and options
 TXLPROG=""
@@ -90,7 +82,7 @@ then
 fi
 
 # Convert TXLVM byte code to initialized C byte array
-$TXLLIB/txlcvt.x $TXLNAME.ctxl
+$BUILD_TXLLIB/txlcvt.x $TXLNAME.ctxl
 
 # Clean up
 /bin/rm -f $TXLNAME.ctxl Txl/$TXLNAME.ctxl txl/$TXLNAME.ctxl 2> /dev/null
